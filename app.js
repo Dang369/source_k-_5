@@ -30,12 +30,17 @@ const COURSE_META = {
     name: 'IAA202_FE',
     subtitle: 'Managing Risk • Đề Thi FE (41 Câu)',
   },
+  CRY303c: {
+    icon: '🔑',
+    name: 'CRY303c',
+    subtitle: 'Applied Cryptography • Mật mã học ứng dụng',
+  },
 };
 
 const app = {
   state: {
     answers: {}, // { qId: { selected: ['A'], isCorrect: true } }
-    mistakes: { IAM302: [], FRS301: [], IAA202: [], PWD301_FE: [], IAA202_FE: [] },
+    mistakes: { IAM302: [], FRS301: [], IAA202: [], PWD301_FE: [], IAA202_FE: [], CRY303c: [] },
     bookmarks: {}, // { qId: true }
     theme: 'blue-light', // 'blue-light' | 'blue-navy'
   },
@@ -60,7 +65,7 @@ const app = {
         const parsed = JSON.parse(saved);
         this.state = {
           answers: parsed.answers || {},
-          mistakes: parsed.mistakes || { IAM302: [], FRS301: [], IAA202: [], PWD301_FE: [], IAA202_FE: [] },
+          mistakes: parsed.mistakes || { IAM302: [], FRS301: [], IAA202: [], PWD301_FE: [], IAA202_FE: [], CRY303c: [] },
           bookmarks: parsed.bookmarks || {},
           theme: parsed.theme === 'blue-navy' ? 'blue-navy' : 'blue-light',
         };
@@ -632,7 +637,7 @@ const app = {
     localStorage.removeItem(STORAGE_KEY);
     this.state = {
       answers: {},
-      mistakes: { IAM302: [], FRS301: [], IAA202: [], PWD301_FE: [], IAA202_FE: [] },
+      mistakes: { IAM302: [], FRS301: [], IAA202: [], PWD301_FE: [], IAA202_FE: [], CRY303c: [] },
       bookmarks: {},
       theme: this.state.theme,
     };
